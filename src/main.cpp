@@ -1,18 +1,19 @@
 #include "CoffeePot.h"
 #include "Person.h"
+#include "BeanDispenser.h"
 
 int main() {
 
     CoffeePot pot;
 
-    Person* alice = new Person("Alice");
-    Person* bob = new Person("Bob");
+    BeanDispenser* myAppliance = new BeanDispenser(10);
 
-    pot.addObserver(alice);
-    pot.addObserver(bob);
+    pot.addObserver(myAppliance);
     
-    pot.fill();
-    pot.empty();
+    for (int i = 0; i < 30; i ++) {
+        pot.fill();
+        pot.empty();
+    }
 
     return 0;
 }
